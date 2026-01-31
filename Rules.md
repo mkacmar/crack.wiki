@@ -1,4 +1,4 @@
-<h2 id="arm-branch-protection">ARM Branch Protection (<code>arm-branch-protection</code>)</h2>
+## ARM Branch Protection (`arm-branch-protection`)
 
 Checks for ARM branch protection (BTI + PAC combined). This enables both Branch Target Identification to validate indirect branch targets and Pointer Authentication to sign return addresses.
 
@@ -15,7 +15,7 @@ ARM64 (requires ISA v8.5+)
 
 ---
 
-<h2 id="arm-bti">ARM Branch Target Identification (<code>arm-bti</code>)</h2>
+## ARM Branch Target Identification (`arm-bti`)
 
 Checks for ARM Branch Target Identification (BTI). BTI marks valid indirect branch targets with landing pad instructions, causing the CPU to fault if an indirect branch lands elsewhere. This prevents attackers from redirecting indirect calls and jumps to arbitrary code.
 
@@ -32,7 +32,7 @@ ARM64 (requires ISA v8.5+)
 
 ---
 
-<h2 id="arm-mte">ARM Memory Tagging Extension (<code>arm-mte</code>)</h2>
+## ARM Memory Tagging Extension (`arm-mte`)
 
 Checks for ARM Memory Tagging Extension (MTE). MTE assigns 4-bit tags to memory regions and pointers, detecting use-after-free and buffer overflows when tags mismatch during memory access.
 
@@ -48,7 +48,7 @@ ARM64 (requires ISA v8.5+)
 
 ---
 
-<h2 id="arm-pac">ARM Pointer Authentication (<code>arm-pac</code>)</h2>
+## ARM Pointer Authentication (`arm-pac`)
 
 Checks for ARM Pointer Authentication Code (PAC). PAC signs return addresses with a cryptographic key, detecting tampering when the signature is verified on function return. This prevents attackers from overwriting return addresses to hijack control flow.
 
@@ -65,7 +65,7 @@ ARM64 (requires ISA v8.3+)
 
 ---
 
-<h2 id="asan">Address Sanitizer (<code>asan</code>)</h2>
+## Address Sanitizer (`asan`)
 
 Checks for AddressSanitizer (ASan) instrumentation. ASan detects memory errors including buffer overflows, use-after-free, and memory leaks at runtime.
 
@@ -82,7 +82,7 @@ All architectures
 
 ---
 
-<h2 id="aslr">ASLR Compatibility (<code>aslr</code>)</h2>
+## ASLR Compatibility (`aslr`)
 
 Checks if the binary is compatible with Address Space Layout Randomization (ASLR). ASLR randomizes memory addresses at runtime, making it difficult for attackers to predict the location of code and data. This checks binary compatibility only, not system ASLR settings.
 
@@ -99,7 +99,7 @@ All architectures
 
 ---
 
-<h2 id="cfi">Control Flow Integrity (<code>cfi</code>)</h2>
+## Control Flow Integrity (`cfi`)
 
 Checks for Clang Control Flow Integrity (CFI) instrumentation. CFI validates that indirect calls and jumps target expected locations, preventing attackers from hijacking control flow through corrupted function pointers or vtables.
 
@@ -115,7 +115,7 @@ All architectures
 
 ---
 
-<h2 id="fortify-source">FORTIFY_SOURCE (<code>fortify-source</code>)</h2>
+## FORTIFY_SOURCE (`fortify-source`)
 
 Checks for FORTIFY_SOURCE buffer overflow protection. This glibc feature replaces unsafe C library functions (strcpy, memcpy, sprintf, etc.) with bounds-checked variants at compile time.
 
@@ -132,7 +132,7 @@ All architectures
 
 ---
 
-<h2 id="full-relro">Full RELRO (<code>full-relro</code>)</h2>
+## Full RELRO (`full-relro`)
 
 Checks for full RELRO (Relocation Read-Only) protection. Full RELRO makes the Global Offset Table (GOT) read-only after initialization, preventing GOT overwrite attacks that redirect function calls to malicious code.
 
@@ -149,7 +149,7 @@ All architectures
 
 ---
 
-<h2 id="no-dlopen">Disallow dlopen (<code>no-dlopen</code>)</h2>
+## Disallow dlopen (`no-dlopen`)
 
 Checks if the shared library disallows being loaded via dlopen(). This prevents attackers from injecting the library into arbitrary processes.
 
@@ -166,7 +166,7 @@ All architectures
 
 ---
 
-<h2 id="no-dump">Core Dump Protection (<code>no-dump</code>)</h2>
+## Core Dump Protection (`no-dump`)
 
 Checks if the binary is excluded from core dumps. Disabling core dumps prevents sensitive data like cryptographic keys and passwords from being written to disk during crashes.
 
@@ -183,7 +183,7 @@ All architectures
 
 ---
 
-<h2 id="no-insecure-rpath">Secure RPATH (<code>no-insecure-rpath</code>)</h2>
+## Secure RPATH (`no-insecure-rpath`)
 
 Checks for insecure RPATH values that could enable library injection. RPATH takes precedence over system library paths, so relative paths or world-writable directories allow attackers to hijack library loading.
 
@@ -200,7 +200,7 @@ All architectures
 
 ---
 
-<h2 id="no-insecure-runpath">Secure RUNPATH (<code>no-insecure-runpath</code>)</h2>
+## Secure RUNPATH (`no-insecure-runpath`)
 
 Checks for insecure RUNPATH values that could enable library injection. Relative paths, empty components, or world-writable directories in RUNPATH allow attackers to place malicious libraries that get loaded instead of legitimate ones.
 
@@ -217,7 +217,7 @@ All architectures
 
 ---
 
-<h2 id="nx-bit">Non-Executable Stack (<code>nx-bit</code>)</h2>
+## Non-Executable Stack (`nx-bit`)
 
 Checks if the stack is marked non-executable (NX bit). This prevents stack-based buffer overflow exploits from executing shellcode placed on the stack.
 
@@ -234,7 +234,7 @@ All architectures
 
 ---
 
-<h2 id="pie">Position Independent Executable (<code>pie</code>)</h2>
+## Position Independent Executable (`pie`)
 
 Checks if the binary is compiled as a Position Independent Executable (PIE). PIE enables full ASLR by allowing the executable to be loaded at a random base address, making return-oriented programming (ROP) attacks significantly harder.
 
@@ -251,7 +251,7 @@ All architectures
 
 ---
 
-<h2 id="relro">Partial RELRO (<code>relro</code>)</h2>
+## Partial RELRO (`relro`)
 
 Checks for partial RELRO (Relocation Read-Only) protection. Partial RELRO reorders ELF sections to protect internal data structures and makes some segments read-only, but leaves the GOT writable for lazy binding.
 
@@ -268,7 +268,7 @@ All architectures
 
 ---
 
-<h2 id="safe-stack">SafeStack (<code>safe-stack</code>)</h2>
+## SafeStack (`safe-stack`)
 
 Checks for Clang SafeStack instrumentation. SafeStack separates the stack into a safe stack for return addresses and an unsafe stack for buffers, protecting control flow from stack buffer overflows.
 
@@ -284,7 +284,7 @@ All architectures
 
 ---
 
-<h2 id="separate-code">Separate Code Segments (<code>separate-code</code>)</h2>
+## Separate Code Segments (`separate-code`)
 
 Checks if code and data are in separate memory pages. This prevents code pages from being writable and data pages from being executable, reducing the attack surface for memory corruption exploits.
 
@@ -301,7 +301,7 @@ All architectures
 
 ---
 
-<h2 id="stack-canary">Stack Canary Protection (<code>stack-canary</code>)</h2>
+## Stack Canary Protection (`stack-canary`)
 
 Checks for stack canary (stack protector) instrumentation. Stack canaries detect buffer overflows by placing a guard value before the return address. If the canary is corrupted, the program terminates before exploitation can occur.
 
@@ -318,7 +318,7 @@ All architectures
 
 ---
 
-<h2 id="stack-limit">Explicit Stack Size Limit (<code>stack-limit</code>)</h2>
+## Explicit Stack Size Limit (`stack-limit`)
 
 Checks if an explicit stack size limit is set. Defining a maximum stack size helps prevent stack exhaustion attacks.
 
@@ -335,7 +335,7 @@ All architectures
 
 ---
 
-<h2 id="stripped">Stripped Binary (<code>stripped</code>)</h2>
+## Stripped Binary (`stripped`)
 
 Checks if the binary has been stripped of symbol tables and debug information. Stripping removes metadata that could help attackers understand the binary's structure and identify vulnerabilities.
 
@@ -352,7 +352,7 @@ All architectures
 
 ---
 
-<h2 id="ubsan">Undefined Behavior Sanitizer (<code>ubsan</code>)</h2>
+## Undefined Behavior Sanitizer (`ubsan`)
 
 Checks for Undefined Behavior Sanitizer (UBSan) instrumentation. UBSan detects undefined behavior such as integer overflows, null pointer dereferences, and misaligned accesses at runtime.
 
@@ -369,7 +369,7 @@ All architectures
 
 ---
 
-<h2 id="wxorx">W^X (Write XOR Execute) (<code>wxorx</code>)</h2>
+## W^X (Write XOR Execute) (`wxorx`)
 
 Checks that no memory region is both writable and executable. The W^X policy ensures code cannot be modified at runtime and data cannot be executed, preventing most code injection attacks.
 
@@ -386,7 +386,7 @@ All architectures
 
 ---
 
-<h2 id="x86-cet-ibt">x86 CET - Indirect Branch Tracking (<code>x86-cet-ibt</code>)</h2>
+## x86 CET - Indirect Branch Tracking (`x86-cet-ibt`)
 
 Checks for Intel Control-flow Enforcement Technology Indirect Branch Tracking (CET-IBT). IBT requires indirect branches to land on ENDBR instructions, preventing attackers from redirecting indirect calls and jumps to arbitrary code. Invalid branch targets trigger a control protection exception.
 
@@ -403,7 +403,7 @@ x86, x86_64
 
 ---
 
-<h2 id="x86-cet-shstk">x86 CET - Shadow Stack (<code>x86-cet-shstk</code>)</h2>
+## x86 CET - Shadow Stack (`x86-cet-shstk`)
 
 Checks for Intel Control-flow Enforcement Technology Shadow Stack (CET-SS). Shadow Stack maintains a hardware-protected copy of return addresses, detecting ROP attacks when the shadow and regular stacks diverge on function return.
 
@@ -420,7 +420,7 @@ x86, x86_64
 
 ---
 
-<h2 id="x86-retpoline">x86 Retpoline (<code>x86-retpoline</code>)</h2>
+## x86 Retpoline (`x86-retpoline`)
 
 Checks for retpoline mitigation against Spectre v2 attacks. Retpoline replaces indirect branches with a return-based sequence that prevents speculative execution through the branch target buffer.
 
