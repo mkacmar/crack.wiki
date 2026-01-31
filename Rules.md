@@ -1,0 +1,436 @@
+## ARM Branch Protection (`arm-branch-protection`)
+
+Checks for ARM branch protection (BTI + PAC combined). This enables both Branch Target Identification to validate indirect branch targets and Pointer Authentication to sign return addresses.
+
+### Platform
+
+ARM64 (requires ISA v8.5+)
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 12.0 | - | `-mbranch-protection=standard` |
+| gcc | 10.1 | - | `-mbranch-protection=standard` |
+
+---
+
+## ARM Branch Target Identification (`arm-bti`)
+
+Checks for ARM Branch Target Identification (BTI). BTI marks valid indirect branch targets with landing pad instructions, causing the CPU to fault if an indirect branch lands elsewhere. This prevents attackers from redirecting indirect calls and jumps to arbitrary code.
+
+### Platform
+
+ARM64 (requires ISA v8.5+)
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 12.0 | - | `-mbranch-protection=bti` |
+| gcc | 10.1 | - | `-mbranch-protection=bti` |
+
+---
+
+## ARM Memory Tagging Extension (`arm-mte`)
+
+Checks for ARM Memory Tagging Extension (MTE). MTE assigns 4-bit tags to memory regions and pointers, detecting use-after-free and buffer overflows when tags mismatch during memory access.
+
+### Platform
+
+ARM64 (requires ISA v8.5+)
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 12.0 | - | `-march=armv8.5-a+memtag -fsanitize=memtag` |
+
+---
+
+## ARM Pointer Authentication (`arm-pac`)
+
+Checks for ARM Pointer Authentication Code (PAC). PAC signs return addresses with a cryptographic key, detecting tampering when the signature is verified on function return. This prevents attackers from overwriting return addresses to hijack control flow.
+
+### Platform
+
+ARM64 (requires ISA v8.3+)
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 12.0 | - | `-mbranch-protection=pac-ret` |
+| gcc | 10.1 | - | `-mbranch-protection=pac-ret` |
+
+---
+
+## Address Sanitizer (`asan`)
+
+Checks for AddressSanitizer (ASan) instrumentation. ASan detects memory errors including buffer overflows, use-after-free, and memory leaks at runtime.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | - | `-fsanitize=address` |
+| gcc | 5.1 | - | `-fsanitize=address` |
+
+---
+
+## ASLR Compatibility (`aslr`)
+
+Checks if the binary is compatible with Address Space Layout Randomization (ASLR). ASLR randomizes memory addresses at runtime, making it difficult for attackers to predict the location of code and data. This checks binary compatibility only, not system ASLR settings.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | 4.0 | `-fPIE -pie -z noexecstack` |
+| gcc | 4.1 | 6.1 | `-fPIE -pie -z noexecstack` |
+
+---
+
+## Control Flow Integrity (`cfi`)
+
+Checks for Clang Control Flow Integrity (CFI) instrumentation. CFI validates that indirect calls and jumps target expected locations, preventing attackers from hijacking control flow through corrupted function pointers or vtables.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 6.0 | - | `-fsanitize=cfi -flto -fvisibility=hidden` |
+
+---
+
+## FORTIFY_SOURCE (`fortify-source`)
+
+Checks for FORTIFY_SOURCE buffer overflow protection. This glibc feature replaces unsafe C library functions (strcpy, memcpy, sprintf, etc.) with bounds-checked variants at compile time.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 12.0 | - | `-D_FORTIFY_SOURCE=3 -O1` |
+| gcc | 12.1 | - | `-D_FORTIFY_SOURCE=3 -O1` |
+
+---
+
+## Full RELRO (`full-relro`)
+
+Checks for full RELRO (Relocation Read-Only) protection. Full RELRO makes the Global Offset Table (GOT) read-only after initialization, preventing GOT overwrite attacks that redirect function calls to malicious code.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | 4.0 | `-Wl,-z,relro,-z,now` |
+| gcc | 4.1 | 6.1 | `-Wl,-z,relro,-z,now` |
+
+---
+
+## Disallow dlopen (`no-dlopen`)
+
+Checks if the shared library disallows being loaded via dlopen(). This prevents attackers from injecting the library into arbitrary processes.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | - | `-Wl,-z,nodlopen` |
+| gcc | 4.1 | - | `-Wl,-z,nodlopen` |
+
+---
+
+## Core Dump Protection (`no-dump`)
+
+Checks if the binary is excluded from core dumps. Disabling core dumps prevents sensitive data like cryptographic keys and passwords from being written to disk during crashes.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | - | `-Wl,-z,nodump` |
+| gcc | 4.1 | - | `-Wl,-z,nodump` |
+
+---
+
+## Secure RPATH (`no-insecure-rpath`)
+
+Checks for insecure RPATH values that could enable library injection. RPATH takes precedence over system library paths, so relative paths or world-writable directories allow attackers to hijack library loading.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | - | `-Wl,-rpath,/absolute/path` |
+| gcc | 4.1 | - | `-Wl,-rpath,/absolute/path` |
+
+---
+
+## Secure RUNPATH (`no-insecure-runpath`)
+
+Checks for insecure RUNPATH values that could enable library injection. Relative paths, empty components, or world-writable directories in RUNPATH allow attackers to place malicious libraries that get loaded instead of legitimate ones.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | 4.0 | `-Wl,--enable-new-dtags -Wl,-rpath,/absolute/path` |
+| gcc | 4.1 | 6.1 | `-Wl,--enable-new-dtags -Wl,-rpath,/absolute/path` |
+
+---
+
+## Non-Executable Stack (`nx-bit`)
+
+Checks if the stack is marked non-executable (NX bit). This prevents stack-based buffer overflow exploits from executing shellcode placed on the stack.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 1.0 | 1.0 | `-z noexecstack` |
+| gcc | 3.4 | 3.4 | `-z noexecstack` |
+
+---
+
+## Position Independent Executable (`pie`)
+
+Checks if the binary is compiled as a Position Independent Executable (PIE). PIE enables full ASLR by allowing the executable to be loaded at a random base address, making return-oriented programming (ROP) attacks significantly harder.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | 4.0 | `-fPIE -pie` |
+| gcc | 4.1 | 6.1 | `-fPIE -pie` |
+
+---
+
+## Partial RELRO (`relro`)
+
+Checks for partial RELRO (Relocation Read-Only) protection. Partial RELRO reorders ELF sections to protect internal data structures and makes some segments read-only, but leaves the GOT writable for lazy binding.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | 3.9 | `-Wl,-z,relro` |
+| gcc | 4.1 | 6.1 | `-Wl,-z,relro` |
+
+---
+
+## SafeStack (`safe-stack`)
+
+Checks for Clang SafeStack instrumentation. SafeStack separates the stack into a safe stack for return addresses and an unsafe stack for buffers, protecting control flow from stack buffer overflows.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.7 | - | `-fsanitize=safe-stack` |
+
+---
+
+## Separate Code Segments (`separate-code`)
+
+Checks if code and data are in separate memory pages. This prevents code pages from being writable and data pages from being executable, reducing the attack surface for memory corruption exploits.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 6.0 | 6.0 | `-Wl,-z,separate-code` |
+| gcc | 8.1 | 8.1 | `-Wl,-z,separate-code` |
+
+---
+
+## Stack Canary Protection (`stack-canary`)
+
+Checks for stack canary (stack protector) instrumentation. Stack canaries detect buffer overflows by placing a guard value before the return address. If the canary is corrupted, the program terminates before exploitation can occur.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.5 | 3.5 | `-fstack-protector-strong` |
+| gcc | 4.9 | 4.9 | `-fstack-protector-strong` |
+
+---
+
+## Explicit Stack Size Limit (`stack-limit`)
+
+Checks if an explicit stack size limit is set. Defining a maximum stack size helps prevent stack exhaustion attacks.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | - | `-Wl,-z,stack-size=<bytes>` |
+| gcc | 4.1 | - | `-Wl,-z,stack-size=<bytes>` |
+
+---
+
+## Stripped Binary (`stripped`)
+
+Checks if the binary has been stripped of symbol tables and debug information. Stripping removes metadata that could help attackers understand the binary's structure and identify vulnerabilities.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 1.0 | - | `-s` |
+| gcc | 3.0 | - | `-s` |
+
+---
+
+## Undefined Behavior Sanitizer (`ubsan`)
+
+Checks for Undefined Behavior Sanitizer (UBSan) instrumentation. UBSan detects undefined behavior such as integer overflows, null pointer dereferences, and misaligned accesses at runtime.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 3.4 | - | `-fsanitize=undefined` |
+| gcc | 5.1 | - | `-fsanitize=undefined` |
+
+---
+
+## W^X (Write XOR Execute) (`wxorx`)
+
+Checks that no memory region is both writable and executable. The W^X policy ensures code cannot be modified at runtime and data cannot be executed, preventing most code injection attacks.
+
+### Platform
+
+All architectures
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 1.0 | 1.0 | `-z noexecstack` |
+| gcc | 3.4 | 3.4 | `-z noexecstack` |
+
+---
+
+## x86 CET - Indirect Branch Tracking (`x86-cet-ibt`)
+
+Checks for Intel Control-flow Enforcement Technology Indirect Branch Tracking (CET-IBT). IBT requires indirect branches to land on ENDBR instructions, preventing attackers from redirecting indirect calls and jumps to arbitrary code. Invalid branch targets trigger a control protection exception.
+
+### Platform
+
+x86, x86_64
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 10.0 | - | `-fcf-protection=full` |
+| gcc | 8.1 | - | `-fcf-protection=full` |
+
+---
+
+## x86 CET - Shadow Stack (`x86-cet-shstk`)
+
+Checks for Intel Control-flow Enforcement Technology Shadow Stack (CET-SS). Shadow Stack maintains a hardware-protected copy of return addresses, detecting ROP attacks when the shadow and regular stacks diverge on function return.
+
+### Platform
+
+x86, x86_64
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 10.0 | - | `-fcf-protection=full` |
+| gcc | 8.1 | - | `-fcf-protection=full` |
+
+---
+
+## x86 Retpoline (`x86-retpoline`)
+
+Checks for retpoline mitigation against Spectre v2 attacks. Retpoline replaces indirect branches with a return-based sequence that prevents speculative execution through the branch target buffer.
+
+### Platform
+
+x86, x86_64
+
+### Toolchain
+
+| Compiler | Minimal Version | Default Version | Flag |
+|:---------|:----------------|:----------------|:-----|
+| clang | 6.0 | - | `-mretpoline` |
+| gcc | 7.3 | - | `-mindirect-branch=thunk -mfunction-return=thunk` |
