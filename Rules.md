@@ -4,7 +4,7 @@ Checks for ARM branch protection (BTI + PAC combined). This enables both Branch 
 
 ### Platform
 
-ARM64 (requires ISA v8.5+)
+arm64 (requires ISA v8.5+)
 
 ### Toolchain
 
@@ -21,7 +21,7 @@ Checks for ARM Branch Target Identification (BTI). BTI marks valid indirect bran
 
 ### Platform
 
-ARM64 (requires ISA v8.5+)
+arm64 (requires ISA v8.5+)
 
 ### Toolchain
 
@@ -38,7 +38,7 @@ Checks for ARM Memory Tagging Extension (MTE). MTE assigns 4-bit tags to memory 
 
 ### Platform
 
-ARM64 (requires ISA v8.5+)
+arm64 (requires ISA v8.5+)
 
 ### Toolchain
 
@@ -54,7 +54,7 @@ Checks for ARM Pointer Authentication Code (PAC). PAC signs return addresses wit
 
 ### Platform
 
-ARM64 (requires ISA v8.3+)
+arm64 (requires ISA v8.3+)
 
 ### Toolchain
 
@@ -96,6 +96,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 3.4 | 4.0 | `-fPIE -pie -z noexecstack` |
 | gcc | 4.1 | 6.1 | `-fPIE -pie -z noexecstack` |
+| rustc | 1.0 | 1.26 | `-C relocation-model=pie` |
 
 ---
 
@@ -146,6 +147,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 3.4 | 4.0 | `-Wl,-z,relro,-z,now` |
 | gcc | 4.1 | 6.1 | `-Wl,-z,relro,-z,now` |
+| rustc | 1.21 | 1.21 | `-C link-arg=-z -C link-arg=relro -C link-arg=-z -C link-arg=now` |
 
 ---
 
@@ -163,6 +165,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 3.4 | - | `-Wl,-z,nodlopen` |
 | gcc | 4.1 | - | `-Wl,-z,nodlopen` |
+| rustc | 1.0 | - | `-C link-arg=-z -C link-arg=nodlopen` |
 
 ---
 
@@ -197,6 +200,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 3.4 | - | `-Wl,-rpath,/absolute/path` |
 | gcc | 4.1 | - | `-Wl,-rpath,/absolute/path` |
+| rustc | 1.0 | - | `-C link-arg=-rpath -C link-arg=/absolute/path` |
 
 ---
 
@@ -214,6 +218,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 3.4 | 4.0 | `-Wl,--enable-new-dtags -Wl,-rpath,/absolute/path` |
 | gcc | 4.1 | 6.1 | `-Wl,--enable-new-dtags -Wl,-rpath,/absolute/path` |
+| rustc | 1.74 | - | `-C link-arg=--enable-new-dtags -C link-arg=-rpath -C link-arg=/absolute/path` |
 
 ---
 
@@ -231,6 +236,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 1.0 | 1.0 | `-z noexecstack` |
 | gcc | 3.4 | 3.4 | `-z noexecstack` |
+| rustc | 1.0 | 1.0 | `-C link-arg=-Wl,-z,noexecstack` |
 
 ---
 
@@ -248,6 +254,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 3.4 | 4.0 | `-fPIE -pie` |
 | gcc | 4.1 | 6.1 | `-fPIE -pie` |
+| rustc | 1.26 | 1.26 | `-C relocation-model=pie` |
 
 ---
 
@@ -265,6 +272,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 3.4 | 3.9 | `-Wl,-z,relro` |
 | gcc | 4.1 | 6.1 | `-Wl,-z,relro` |
+| rustc | 1.21 | 1.21 | `-C link-arg=-z -C link-arg=relro` |
 
 ---
 
@@ -298,6 +306,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 6.0 | 6.0 | `-Wl,-z,separate-code` |
 | gcc | 8.1 | 8.1 | `-Wl,-z,separate-code` |
+| rustc | 1.31 | - | `-C link-arg=-z -C link-arg=separate-code` |
 
 ---
 
@@ -349,6 +358,7 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 1.0 | - | `-s` |
 | gcc | 3.0 | - | `-s` |
+| rustc | 1.59 | - | `-C strip=symbols` |
 
 ---
 
@@ -366,23 +376,6 @@ All architectures
 |:---------|:----------------|:----------------|:-----|
 | clang | 3.4 | - | `-fsanitize=undefined` |
 | gcc | 5.1 | - | `-fsanitize=undefined` |
-
----
-
-## W^X (Write XOR Execute) (`wxorx`)
-
-Checks that no memory region is both writable and executable. The W^X policy ensures code cannot be modified at runtime and data cannot be executed, preventing most code injection attacks.
-
-### Platform
-
-All architectures
-
-### Toolchain
-
-| Compiler | Minimal Version | Default Version | Flag |
-|:---------|:----------------|:----------------|:-----|
-| clang | 1.0 | 1.0 | `-z noexecstack` |
-| gcc | 3.4 | 3.4 | `-z noexecstack` |
 
 ---
 
